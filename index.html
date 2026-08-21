@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trucho SPORTS — FC Points</title>
+<style>
+:root{
+  --bg:#090a0b;--panel:#111315;--panel2:#17191b;--line:#2b2e31;
+  --text:#f4f4f1;--muted:#9da1a4;--red:#e4472e;--orange:#ff8b27;
+  --green:#55d88a;--shadow:0 20px 70px #000b;--radius:20px
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 75% -10%,#532012 0,#15100d 18%,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(135deg,transparent 46%,#e4472e 47%,transparent 48%),linear-gradient(35deg,transparent 48%,#8c311f 49%,transparent 50%);background-size:80px 80px;mix-blend-mode:screen}
+button,input{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:#0b0c0ddd;border-bottom:1px solid #282a2d;backdrop-filter:blur(18px)}
+.nav{max-width:1220px;margin:auto;height:76px;padding:0 22px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.6px;white-space:nowrap}
+.mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#ff9c2b,#d82f25 60%,#53170f);display:grid;place-items:center;box-shadow:0 0 28px #e4472e55;transform:skew(-5deg)}
+.mark:after{content:"TS";font-size:13px;font-weight:1000;color:#fff}
+.navlinks{display:flex;gap:5px;margin-left:auto}
+.navlinks button,.cartbtn{border:0;background:transparent;color:#bfc2c4;padding:12px 14px;border-radius:12px}
+.navlinks button:hover,.cartbtn:hover{background:#1a1c1e;color:#fff}
+.cartbtn{border:1px solid #303236}
+.badge{background:var(--red);border-radius:999px;padding:2px 7px;font-size:11px;margin-left:5px}
+main{max-width:1220px;margin:auto;padding:36px 22px 100px}
+.hero{border:1px solid #2b2e31;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(110deg,#151719dd,#0c0d0ee8),radial-gradient(circle at 90% 20%,#c84624 0,transparent 35%);box-shadow:var(--shadow);padding:56px}
+.hero:after{content:"";position:absolute;width:380px;height:380px;right:-80px;top:-130px;border-radius:50%;border:1px solid #ff6b3540;box-shadow:0 0 0 45px #ff6b3510,0 0 0 90px #ff6b3507}
+.kicker{color:#ff8b27;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px);line-height:.96;margin:13px 0 18px;max-width:720px}
+.hero p{max-width:650px;color:#b8bbbe;font-size:17px;line-height:1.65}
+.cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.primary,.secondary{border:0;border-radius:13px;padding:14px 20px;font-weight:850}
+.primary{background:linear-gradient(135deg,#ff8f2b,#df3527);color:#fff;box-shadow:0 10px 30px #e4472e33}
+.secondary{background:#202326;color:#fff;border:1px solid #34383b}
+.section{margin-top:45px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+h2{font-size:28px;margin:0}.muted{color:var(--muted)}
+.search{display:flex;gap:10px;background:#121416;border:1px solid #2b2e31;padding:8px;border-radius:14px;max-width:420px}
+.search input{background:transparent;border:0;outline:0;color:#fff;padding:8px 10px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(180deg,#17191b,#101214);border:1px solid #2b2e31;border-radius:18px;overflow:hidden;transition:.25s;box-shadow:0 10px 35px #0008}
+.card:hover{transform:translateY(-5px);border-color:#7b392d}
+.art{height:155px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 20%,#ff9b38,#c83c28 30%,#1a0d0a 72%)}
+.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 18px,#fff1 19px 21px);opacity:.4}
+.points{font-size:27px;font-weight:1000;position:relative;text-shadow:0 4px 20px #000}
+.cardbody{padding:18px}.price{font-size:22px;font-weight:900;margin:8px 0 15px}
+.small{font-size:12px;color:#969a9d}.buy{width:100%;border:1px solid #4b2a25;background:#241715;color:#fff;padding:11px;border-radius:11px;font-weight:800}
+.buy:hover{background:#3a1c17}
+.overlay{position:fixed;inset:0;background:#000b;backdrop-filter:blur(14px);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#181a1c,#0e1011);border:1px solid #35383b;border-radius:24px;box-shadow:0 30px 100px #000;position:relative}
+.modalhead{padding:25px 28px;border-bottom:1px solid #2b2e31;display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:#24272a;color:#fff;width:36px;height:36px;border-radius:50%}
+.modalbody{padding:28px}.view{display:none}.view.active{display:block}
+.crumb{color:#ff8b27;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.optiongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.option{background:#141719;border:1px solid #303438;color:#fff;border-radius:15px;padding:18px;text-align:left}
+.option:hover,.option.selected{border-color:#f15b36;background:#211715;box-shadow:0 0 0 1px #f15b3640}
+.option strong{display:block;margin-bottom:6px}.option span{font-size:13px;color:#9ea2a5}
+.field{margin:18px 0}.field label{display:block;font-size:13px;color:#a9adaf;margin-bottom:8px}
+.field input{width:100%;background:#0b0d0e;border:1px solid #35393c;border-radius:12px;color:#fff;padding:14px;outline:0}
+.field input:focus{border-color:#ed633d}
+.paymethods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pay{padding:15px;border-radius:13px;border:1px solid #34383b;background:#151719;color:#fff}.pay.selected{border-color:#f05c37;background:#261814}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.actions button{min-width:130px}
+.notice{padding:14px;border-radius:12px;background:#17191b;border:1px solid #303337;color:#b9bdc0;font-size:13px;line-height:1.5}
+.processing{text-align:center;padding:55px 10px}.spinner{width:58px;height:58px;border:4px solid #3b3d3f;border-top-color:#ff7b31;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}
+.check{width:78px;height:78px;border-radius:50%;background:#55d88a18;border:2px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:38px;margin:10px auto 20px;animation:pop .55s ease}@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.summary{background:#101213;border:1px solid #2d3032;border-radius:16px;padding:17px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #25282a}.row:last-child{border:0}.promo-ok{color:var(--green)}.promo-bad{color:#ff6c57}
+footer{border-top:1px solid #2a2d30;background:#0b0c0d;padding:35px 22px;text-align:center;color:#777;font-size:12px;line-height:1.6}
+#toast{position:fixed;right:20px;bottom:20px;z-index:80;background:#17191b;border:1px solid #3b3e40;color:#fff;padding:14px 17px;border-radius:13px;box-shadow:var(--shadow);transform:translateY(130px);transition:.3s}
+#toast.show{transform:none}
+.codebox{display:flex;gap:10px}.codebox input{flex:1}
+.result{margin-top:15px;min-height:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks button:nth-child(2){display:none}}
+@media(max-width:620px){.nav{height:66px;padding:0 12px}.logo span{display:none}.navlinks button{padding:9px}.hero{padding:34px 25px}.grid,.optiongrid,.paymethods{grid-template-columns:1fr}.sectionhead{display:block}.search{margin-top:15px}.modalbody{padding:21px}}
+</style>
+</head>
+<body>
+<header class="top">
+<nav class="nav">
+  <div class="logo"><div class="mark"></div><span>TRUCHO SPORTS</span></div>
+  <div class="navlinks">
+    <button onclick="scrollToId('packs')">Juegos</button>
+    <button onclick="openCodes()">Reclamar un código</button>
+    <button class="cartbtn" onclick="openCart()">Carrito <b id="cartCount" class="badge">0</b></button>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="kicker">TRUCHO SPORTS • DIGITAL STORE</div>
+  <h1>FC Points, directo a tu cuenta.</h1>
+  <p>Descubrí nuestros packs digitales, elegí tu plataforma y completá tu compra con una experiencia rápida y sencilla.</p>
+  <div class="cta"><button class="primary" onclick="scrollToId('packs')">Ver FC Points</button><button class="secondary" onclick="openCodes()">Reclamar códigos</button></div>
+</section>
+
+<section class="section" id="packs">
+ <div class="sectionhead">
+  <div><h2>Packs de FC Points</h2><div class="muted">Elegí el pack que más te convenga.</div></div>
+  <div class="search"><span>⌕</span><input id="search" placeholder="Buscar FC Points..." oninput="filterPacks()"></div>
+ </div>
+ <div class="grid" id="packGrid"></div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><h2>Destacados</h2><div class="muted">Los favoritos de la comunidad.</div></div></div>
+ <div class="notice">Pagos disponibles mediante métodos habituales de tiendas digitales. Esta experiencia no solicita ni procesa datos bancarios reales.</div>
+</section>
+</main>
+
+<footer>
+  <div>© 2026 Trucho SPORTS • Todos los derechos reservados.</div>
+  <div>Esta página es una parodia interactiva: no se realizan transacciones reales ni se procesan pagos reales.</div>
+  <div style="margin-top:8px;color:#aaa">Hecho por Bistolfi ツ</div>
+</footer>
+
+<div id="overlay" class="overlay">
+ <div class="modal">
+  <div class="modalhead"><div id="modalTitle">Comprar FC Points</div><button class="close" onclick="closeModal()">×</button></div>
+  <div class="modalbody">
+   <div id="v1" class="view active">
+    <div class="crumb">Tu selección</div><h2>Elegí tu pack</h2><p class="muted">Seleccioná una cantidad para continuar.</p>
+    <div class="optiongrid" id="packOptions"></div>
+    <div class="actions"><span></span><button class="primary" onclick="nextView(2)">Continuar</button></div>
+   </div>
+   <div id="v2" class="view">
+    <div class="crumb">Plataforma</div><h2>¿Dónde jugás?</h2><div class="optiongrid">
+      <button class="option" onclick="selectPlatform(this,'PlayStation')"><strong>PlayStation</strong><span>PS4 / PS5</span></button>
+      <button class="option" onclick="selectPlatform(this,'Xbox')"><strong>Xbox</strong><span>Xbox One / Series</span></button>
+      <button class="option" onclick="selectPlatform(this,'PC')"><strong>PC</strong><span>EA SPORTS FC en PC</span></button>
+    </div>
+    <div class="actions"><button class="secondary" onclick="nextView(1)">Atrás</button><button class="primary" onclick="nextView(3)">Continuar</button></div>
+   </div>
+   <div id="v3" class="view">
+    <div class="crumb">Cuenta de juego</div><h2>Ingresá tu gamertag</h2>
+    <p class="muted">Usá el identificador con el que querés asociar esta simulación.</p>
+    <div class="field"><label>GAMERTAG</label><input id="gamertag" maxlength="32" placeholder="Ej: Jugador123"></div>
+    <div class="field"><label>CÓDIGO PROMOCIONAL <span class="muted">(opcional)</span></label><input id="promo" maxlength="32" placeholder="Ingresá un código"></div>
+    <div class="actions"><button class="secondary" onclick="nextView(2)">Atrás</button><button class="primary" onclick="validateTag()">Continuar</button></div>
+   </div>
+   <div id="v4" class="view">
+    <div class="crumb">Pago</div><h2>Elegí un método</h2><p class="muted">Seleccioná cómo querés simular el pago.</p>
+    <div class="paymethods">
+      <button class="pay" onclick="selectPay(this,'Visa')">VISA</button>
+      <button class="pay" onclick="selectPay(this,'Mastercard')">MASTERCARD</button>
+      <button class="pay" onclick="selectPay(this,'Mercado Pago')">MERCADO PAGO</button>
+    </div>
+    <div class="notice" style="margin-top:18px">No ingreses números de tarjeta, claves, códigos ni datos financieros. La selección es únicamente visual.</div>
+    <div class="actions"><button class="secondary" onclick="nextView(3)">Atrás</button><button class="primary" onclick="beginPayment()">Procesar pago</button></div>
+   </div>
+   <div id="v5" class="view">
+    <div class="crumb">Verificación</div><h2>Verificar compra</h2>
+    <div class="processing" id="processing"><div class="spinner"></div><strong>Procesando solicitud…</strong><p class="muted">Preparando la confirmación segura.</p></div>
+    <div id="verify" style="display:none;text-align:center;padding:15px">
+      <div style="font-size:44px">◉</div><h3>Autenticación de dos pasos</h3><p class="muted">Simulación de confirmación biométrica del dispositivo.</p>
+      <button class="primary" onclick="finishPayment()">Confirmar verificación</button>
+    </div>
+   </div>
+   <div id="v6" class="view">
+    <div class="crumb">Confirmación</div>
+    <div class="check">✓</div><h2 style="text-align:center">COMPRA REALIZADA</h2>
+    <p class="muted" style="text-align:center">Tu pedido quedó registrado en esta experiencia.</p>
+    <div class="summary" id="summary"></div>
+    <div class="notice" style="margin-top:15px">Gracias por adquirir tus FC Points y confiar una vez más en nosotros. Pero, lamentablemente hemos clausurado tus FC Points, para desbloquearlos deberás pasar 10,000 a valentino.bistolfi23 en Mercado Pago</div>
+    <div class="actions"><span></span><button class="primary" onclick="closeModal()">Cerrar</button></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div id="codeOverlay" class="overlay">
+ <div class="modal">
+  <div class="modalhead"><div>Reclamar códigos</div><button class="close" onclick="closeCode()">×</button></div>
+  <div class="modalbody">
+   <h2>Reclamar un código</h2><p class="muted">Ingresá tu código promocional para consultar la recompensa.</p>
+   <div class="codebox"><input id="codeInput" placeholder="Código secreto"><button class="primary" onclick="redeem()">Canjear</button></div>
+   <div id="codeResult" class="result"></div>
+   <div class="notice" style="margin-top:22px">Los códigos de esta sección forman parte de la experiencia de parodia y no otorgan bienes o monedas reales.</div>
+  </div>
+ </div>
+</div>
+
+<div id="cartOverlay" class="overlay">
+ <div class="modal">
+  <div class="modalhead"><div>Carrito</div><button class="close" onclick="closeCart()">×</button></div>
+  <div class="modalbody" id="cartBody"></div>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const packs=[
+ {p:100,price:0.99},{p:500,price:4.99},{p:1050,price:9.99},{p:1600,price:14.99},
+ {p:2800,price:24.99},{p:5900,price:49.99},{p:12000,price:99.99},{p:18500,price:149.99}
+];
+let state={pack:null,platform:null,gamertag:'',promo:'',pay:null,cart:[]};
+
+const money=n=>`US$${n.toFixed(2)}`;
+function renderPacks(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const data=packs.filter(x=>String(x.p).includes(q));
+ document.getElementById('packGrid').innerHTML=data.map(x=>`
+ <article class="card"><div class="art"><div class="points">${x.p.toLocaleString()}<br><small>FC POINTS</small></div></div>
+ <div class="cardbody"><div class="small">PACK DIGITAL</div><div class="price">${money(x.price)}</div><button class="buy" onclick="openBuy(${x.p})">Seleccionar pack</button></div></article>`).join('');
+}
+function filterPacks(){renderPacks()}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function sound(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=520;g.gain.value=.035;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.055)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))sound()});
+
+function openBuy(points){
+ state.pack=packs.find(x=>x.p===points);state.platform=null;state.gamertag='';state.promo='';state.pay=null;
+ document.getElementById('overlay').classList.add('open');showView(1);
+ document.getElementById('packOptions').innerHTML=packs.map(x=>`<button class="option ${x.p===points?'selected':''}" onclick="choosePack(${x.p},this)"><strong>${x.p.toLocaleString()} FC Points</strong><span>${money(x.price)}</span></button>`).join('');
+}
+function choosePack(p,el){state.pack=packs.find(x=>x.p===p);document.querySelectorAll('#packOptions .option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function showView(n){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('v'+n).classList.add('active');document.getElementById('modalTitle').textContent=['Comprar FC Points','Plataforma','Cuenta de juego','Método de pago','Verificación','Resumen de compra'][n-1]}
+function nextView(n){showView(n)}
+function selectPlatform(el,p){state.platform=p;document.querySelectorAll('.option').forEach(x=>{if(x.parentElement.classList.contains('optiongrid'))x.classList.remove('selected')});el.classList.add('selected')}
+function validateTag(){
+ const tag=document.getElementById('gamertag').value.trim(); if(!tag){toast('Ingresá un gamertag para continuar.');return}
+ state.gamertag=tag;state.promo=document.getElementById('promo').value.trim();showView(4)
+}
+function selectPay(el,p){state.pay=p;document.querySelectorAll('.pay').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
+function beginPayment(){
+ if(!state.pay){toast('Seleccioná un método de pago.');return}
+ showView(5);document.getElementById('processing').style.display='block';document.getElementById('verify').style.display='none';
+ setTimeout(()=>{document.getElementById('processing').style.display='none';document.getElementById('verify').style.display='block'},1600)
+}
+function finishPayment(){
+ const discount=state.promo.toUpperCase()==='VAMOSBOCA'?.67:0;
+ const final=state.pack.price*(1-discount);
+ document.getElementById('summary').innerHTML=`<div class="row"><span>Pack</span><strong>${state.pack.p.toLocaleString()} FC Points</strong></div>
+ <div class="row"><span>Plataforma</span><strong>${state.platform||'No seleccionada'}</strong></div>
+ <div class="row"><span>Gamertag</span><strong>${esc(state.gamertag)}</strong></div>
+ <div class="row"><span>Método</span><strong>${state.pay}</strong></div>
+ <div class="row"><span>Promoción</span><strong class="${discount?'promo-ok':''}">${discount?'VAMOSBOCA · -67%':'Sin promoción'}</strong></div>
+ <div class="row"><span>Total simulado</span><strong>${money(final)}</strong></div>`;
+ showView(6)
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+function openCodes(){document.getElementById('codeOverlay').classList.add('open')}
+function closeCode(){document.getElementById('codeOverlay').classList.remove('open')}
+const codes={
+'067239021':'Recompensa: 2 FC Points<br><span class="muted">(Para reclamar deberá pagar 500 a valentino.bistolfi23 en Mercado Pago)</span>',
+'Sosaelignacio67':'Recompensa: 0 FC Points<br><span class="muted">(Había, pero se terminaron, se los robo el Rabia)</span>',
+'0734962':'Recompensa: código secreto para "canjear FC Points por tu propia cuenta". Código de recompensa: <strong>2267 43-6010</strong>',
+'VAMOSBOCA':'Recompensa: no ganas nada, pero sos exitoso en la vida. El creador de Trucho SPORTS te desea lo mejor',
+'Hola':'Recompensa: el dueño de esta página también te manda saludos'
+};
+function redeem(){
+ const v=document.getElementById('codeInput').value.trim(), r=document.getElementById('codeResult');
+ r.innerHTML=codes[v]||'<span class="promo-bad">Código inválido. Revisá el código e intentá nuevamente.</span>';
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');renderCart()}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
+function addCart(p){state.cart.push(p);document.getElementById('cartCount').textContent=state.cart.length;toast('Pack agregado al carrito.')}
+function renderCart(){const b=document.getElementById('cartBody');b.innerHTML=state.cart.length?state.cart.map((x,i)=>`<div class="row"><span>${x.p.toLocaleString()} FC Points</span><strong>${money(x.price)}</strong></div>`).join('')+'<div class="actions"><button class="primary" onclick="closeCart();openBuy(state.cart[0].p)">Ir al checkout</button></div>':'<p class="muted">Tu carrito está vacío.</p>'}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>x.classList.remove('show'),2200)}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+renderPacks();
+</script>
+</body>
+</html>
